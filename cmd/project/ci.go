@@ -125,8 +125,10 @@ var projectCI = &cobra.Command{
 		}
 
 		optimizeSection := ci.Default.Section(cmd.Context(), "Optimizing Administration Assets")
-		if err := cleanupAdministrationFiles(cmd.Context(), path.Join(args[0], "vendor", "shopware", "administration")); err != nil {
-			return err
+		if !shopCfg.Build.KeepAdministrationSource {
+			if err := cleanupAdministrationFiles(cmd.Context(), path.Join(args[0], "vendor", "shopware", "administration")); err != nil {
+				return err
+			}
 		}
 
 		if err := createEmptySnippetFolder(path.Join(args[0], "vendor", "shopware", "administration")); err != nil {
@@ -135,8 +137,10 @@ var projectCI = &cobra.Command{
 
 		if !shopCfg.Build.KeepExtensionSource {
 			for _, source := range sources {
-				if err := cleanupAdministrationFiles(cmd.Context(), source.Path); err != nil {
-					return err
+				if !shopCfg.Build.KeepAdministrationSource {
+					if err := cleanupAdministrationFiles(cmd.Context(), source.Path); err != nil {
+						return err
+					}
 				}
 			}
 		}

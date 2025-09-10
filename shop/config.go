@@ -47,6 +47,8 @@ type ConfigBuild struct {
 	RemoveExtensionAssets bool `yaml:"remove_extension_assets,omitempty"`
 	// When enabled, the extensions source code will be keep in the final build
 	KeepExtensionSource bool `yaml:"keep_extension_source,omitempty"`
+	// When enabled, the administration source code will be kept in the final build
+	KeepAdministrationSource bool `yaml:"keep_administration_source,omitempty"`
 	// When enabled, the source maps will not be removed from the final build
 	KeepSourceMaps bool `yaml:"keep_source_maps,omitempty"`
 	// Paths to delete for the final build
