@@ -18,56 +18,56 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Harden Runner
-        uses: step-security/harden-runner@ec9f2d5744a09debf3a187a3f4f675c53b671911 # ratchet:step-security/harden-runner@v2.13.0
+        uses: step-security/harden-runner@95d9a5deda9de15063e7595e9719c11c38c90ae2 # ratchet:step-security/harden-runner@v2.13.2
         with:
           egress-policy: audit
 
       - name: Checkout
-        uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8 # ratchet:actions/checkout@v4
+        uses: actions/checkout@1af3b93b6815bc44a9784bd300feb67ff0d1eeb3 # ratchet:actions/checkout@v4
         with:
           fetch-depth: 0
 
       - name: Set up Go
-        uses: actions/setup-go@44694675825211faa026b3c33043df3e48a5fa00 # ratchet:actions/setup-go@v5
+        uses: actions/setup-go@4dc6199c7b1a012772edbd06daecab0f50c9053c # ratchet:actions/setup-go@v5
         with:
           go-version: '1.24'
           cache: true
           check-latest: true
 
       - name: Setup Node
-        uses: actions/setup-node@v5
+        uses: actions/setup-node@v6
         with:
           node-version: 22
           registry-url: "https://registry.npmjs.org"
 
       - name: Install Nix
-        uses: DeterminateSystems/nix-installer-action@90bb610b90bf290cad97484ba341453bd1cbefea # ratchet:DeterminateSystems/nix-installer-action@main
+        uses: DeterminateSystems/nix-installer-action@c5a866b6ab867e88becbed4467b93592bce69f8a # ratchet:DeterminateSystems/nix-installer-action@main
 
       - name: Set up Docker Buildx
         uses: docker/setup-buildx-action@e468171a9de216ec08956ac3ada2f0791b6bd435 # ratchet:docker/setup-buildx-action@v3
 
       - name: Install Cosign
-        uses: sigstore/cosign-installer@d58896d6a1865668819e1d91763c7751a165e159 # ratchet:sigstore/cosign-installer@v3
+        uses: sigstore/cosign-installer@faadad0cce49287aee09b3a48701e75088a2c6ad # ratchet:sigstore/cosign-installer@v3
 
       - name: Install Syft
-        uses: anchore/sbom-action/download-syft@da167eac915b4e86f08b264dbdbc867b61be6f0c # ratchet:anchore/sbom-action/download-syft@v0.20.5
+        uses: anchore/sbom-action/download-syft@fbfd9c6c189226748411491745178e0c2017392d # ratchet:anchore/sbom-action/download-syft@v0.20.10
 
       - name: Gather Frosh Homebrew Token
-        uses: octo-sts/action@e480437973a6f6ac2e9caa40ecabedc870d76395 # ratchet:octo-sts/action@v1.0.1
+        uses: octo-sts/action@d6c70ad3b9ac85df6da6b9749014d7283987cfec # ratchet:octo-sts/action@v1.0.3
         id: sts-homebrew
         with:
           scope: FriendsOfShopware/homebrew-tap
           identity: release
 
       - name: Gather Homebrew Token
-        uses: octo-sts/action@e480437973a6f6ac2e9caa40ecabedc870d76395 # ratchet:octo-sts/action@v1.0.1
+        uses: octo-sts/action@d6c70ad3b9ac85df6da6b9749014d7283987cfec # ratchet:octo-sts/action@v1.0.3
         id: sts-shopware
         with:
           scope: shopware/homebrew-tap
           identity: swcli
 
       - name: Gather NUR Token
-        uses: octo-sts/action@e480437973a6f6ac2e9caa40ecabedc870d76395 # ratchet:octo-sts/action@v1.0.1
+        uses: octo-sts/action@d6c70ad3b9ac85df6da6b9749014d7283987cfec # ratchet:octo-sts/action@v1.0.3
         id: sts-nur
         with:
           scope: FriendsOfShopware/nur-packages
